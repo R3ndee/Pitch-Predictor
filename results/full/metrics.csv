@@ -1,0 +1,5 @@
+model,accuracy,macro_f1,accuracy_gain_vs_pitcher_baseline
+Baseline: league-wide most common pitch,0.3199,0.0808,-0.0735
+Baseline: per-pitcher most common pitch,0.3933,0.2757,0.0
+Logistic regression,0.4196,0.3398,0.0263
+Random forest,0.4343,0.3353,0.041
