@@ -1,0 +1,9 @@
+# Python 3.13 (tested). Pinned so the professor's fresh clone matches my run.
+pandas==3.0.5
+numpy==2.5.3
+scikit-learn==1.9.1
+matplotlib==3.11.2
+shap==0.54.1
+pyarrow==26.0.1
+pybaseball==2.2.7
+scipy==1.18.1

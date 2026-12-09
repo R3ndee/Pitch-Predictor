@@ -1,0 +1,12 @@
+# Raw/processed data is re-created by the scripts (large; Savant terms unclear on redistribution)
+data/raw/
+data/processed/
+# Synthetic smoke-test outputs are not real results
+results/synthetic/
+results/quick/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.venv/.venv/
+.idea/
