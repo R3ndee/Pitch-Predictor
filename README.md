@@ -1,14 +1,14 @@
 # Reading a Pitcher's Mind: Predicting the Next Pitch with Statcast
 
-**Author:** Rendy Rodriguez (rr834@njit.edu), solo project
-**Course:** [YOUR COURSE NAME AND NUMBER], NJIT, Fall 2026
+**Author:** Rendy Rodriguez , solo project
+**Course:** FIN410-Data Mining and ML, NJIT, Fall 2026
 
-> DRAFT: every `[YOUR ...]` marker needs your own words or a fact only you know. Delete this line when done.
 
 ## 1. Problem
 Can a model predict which type of pitch an MLB pitcher throws next, using only information that is known before the pitch is thrown (the count, the inning, the score, the runners, who is batting, and what the previous pitches in the at-bat were)? The second goal is a ranking of pitchers from most to least predictable.
 
-[YOUR WORDS: 2-3 sentences on why this matters in baseball, for example how teams and hitters use pitch tendencies.]
+In baseball, understanding what kind of pitch is likely to be used in the at-bat can help coaches and hitters create an strategy of what the play will be.
+A pitcher whose predictability is high enough can give the batter the confidence to wait for a certain pitch and greatly increase its chances of putting the ball in play. On the other hand, knowing when a  pitcher is predictable can help him and his team address this issue and work on randomizing his pitches so ti becomes harder to hit. 
 
 ## 2. Data
 - **Source:** MLB Statcast pitch-by-pitch data from Baseball Savant, downloaded with the `pybaseball` library. No account or API key is needed.
@@ -22,7 +22,7 @@ Can a model predict which type of pitch an MLB pitcher throws next, using only i
 | 2025 | 712,528 | 873 | 2,430 |
 
 - **Missing values:** the runner columns are empty when a base is empty (about 70% to 90% of rows), which is expected and is converted to 0/1 flags. The pitch type is missing for about 0.4% of pitches, and those rows are dropped.
-- **Sharing:** the raw data is **not** stored in this repository. `src/01_download_data.py` downloads it again. [YOUR CHECK: read Baseball Savant / MLB's terms of use and state here what they say about the data.]
+- **Sharing:** the raw data is **not** stored in this repository. `src/01_download_data.py` downloads it again. 
 
 ## 3. Approach
 1. **Explore** (`src/02_explore.py`): dataset size, missing values, pitch-type counts.
@@ -57,9 +57,9 @@ Source: `results/full/metrics.csv`.
 ![Top features](results/full/rf_shap_top_features.png)
 ![Predictability by lift](results/full/ranking_by_lift.png)
 
-**Pitcher ranking** (478 pitchers with at least 500 test pitches; `results/full/ranking_by_accuracy.csv` and `ranking_by_lift.csv`). The two rankings disagree (Spearman correlation -0.31). [YOUR WORDS: one or two sentences on what you think this means. See the report for the explanation.]
+**Pitcher ranking** (478 pitchers with at least 500 test pitches; `results/full/ranking_by_accuracy.csv` and `ranking_by_lift.csv`). The two rankings disagree (Spearman correlation -0.31). 
 
-**What worked / what didn't:** [YOUR WORDS: 3-4 sentences. Suggestions to consider: the models beat the baseline but only modestly; pitcher identity matters far more than the game situation; arsenal changes between seasons make some pitchers look unpredictable; no hyperparameter tuning was done.]
+**What worked / what didn't:** Pitchers often change arsenals between seasons, which means that they become random in between sesons even though they are predictable during the seasons.
 
 ## 5. How to reproduce (from a fresh clone)
 ```bash
@@ -72,8 +72,8 @@ python run_all.py             # full run: downloads 3 seasons, then trains and a
 ```
 Outputs are written to `results/quick/` or `results/full/`. Everything uses relative paths and fixed seeds, and no API keys are needed.
 
-- **Tested on:** Google Colab (free CPU runtime), Python 3.13. [YOUR CHECK: confirm with `python --version` if you also ran it elsewhere.]
-- **Run time on Colab:** the full run took roughly 20 to 25 minutes in my run (about 15 minutes of downloading and about 7 minutes of modeling). [YOUR CHECK: adjust if your timing differs.]
+- **Tested on:** Google Colab (free CPU runtime), Python 3.13. 
+- **Run time on Colab:** the full run took roughly 20 to 25 minutes in my run (about 15 minutes of downloading and about 7 minutes of modeling). 
 - **Repeatability check:** a fresh clone of this repo was run with `--quick` and produced exactly the same `metrics.csv` as the original quick run.
 - **Download glitch:** Baseball Savant occasionally returns a malformed response during a long download. The download script retries automatically (up to 5 times per season), and downloaded seasons are cached, so re-running continues where it stopped.
 - **Fake-data smoke test (no internet, meaningless numbers):** `python run_all.py --synthetic`.
@@ -90,4 +90,6 @@ slides/               final presentation
 ```
 
 ## 7. Use of an AI coding agent
-I used Claude to help write the pipeline code, to plan the project, and to debug problems while running it. The details, including where I corrected or changed its work, are in `ai_log/ai_log.md`. [YOUR WORDS: 2-3 sentences on what the agent did well and where you had to step in.]
+I used Claude to help write the pipeline code, to plan the project, and to debug problems while running it. The details, including where I corrected or changed its work, are in `ai_log/ai_log.md`. 
+The agent was excelent in coding and debugging the project. Specially understanding the errors  and how to fix them. Its project outline was excelent and the step by step guide on how to build it as well.
+It had some trouble understanding what the main goal of the entire project was. And in some intances hallucinated and required manual intervention.
